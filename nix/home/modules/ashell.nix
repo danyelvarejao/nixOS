@@ -50,7 +50,7 @@
         { Disk = "/"; }
       ];
       tempo = {
-        clock_format = "%a %d/%m/%Y %H:%M:%S %Z";
+        clock_format = "%A %d/%m/%Y %H:%M:%S";
         timezones = [
           vars.timeZone
           "UTC"
