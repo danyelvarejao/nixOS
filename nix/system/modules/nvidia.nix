@@ -49,6 +49,10 @@ in
         description = "Lock the NVIDIA GPU and memory clock ranges";
         wantedBy = [ "multi-user.target" ];
         after = [ "systemd-modules-load.service" ];
+        # A driver update swaps nvidia-smi before the new kernel module is loaded, so
+        # restarting on switch fails with "Driver/library version mismatch" and aborts
+        # the activation. Leave it running; the next boot applies the new driver.
+        restartIfChanged = false;
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
