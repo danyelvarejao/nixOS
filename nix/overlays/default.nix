@@ -8,6 +8,13 @@
       inherit (final) pkgs;
     };
 
+  stable-packages = final: _prev: {
+    stable = import inputs.nixpkgs-stable {
+      inherit (final.stdenv.hostPlatform) system;
+      config.allowUnfree = true;
+    };
+  };
+
   # Version overrides and patches for packages from nixpkgs.
   modifications = final: prev: {
     # Remove once nixpkgs ships a release newer than ashell 0.11.0.

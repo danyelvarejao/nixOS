@@ -5,6 +5,7 @@
 
   nixpkgs.overlays = [
     outputs.overlays.additions
+    outputs.overlays.stable-packages
     outputs.overlays.modifications
   ];
 
