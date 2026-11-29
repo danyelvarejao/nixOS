@@ -4,5 +4,6 @@
   imports = [
     ./packages.nix
     ./steam.nix
+    ./winbox.nix
   ];
 }
