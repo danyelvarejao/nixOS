@@ -52,6 +52,13 @@
 
   xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.custom.dotfiles}/nvim";
 
+  # Portuguese spell file for spelllang=pt_br (see nvim/lua/config/options.lua).
+  # Neovim can't fetch it on its own because LazyVim disables netrw.
+  xdg.dataFile."nvim/site/spell/pt.utf-8.spl".source = pkgs.fetchurl {
+    url = "https://ftp.nluug.nl/pub/vim/runtime/spell/pt.utf-8.spl";
+    hash = "sha256-Pl/BALaVG3g8+zOGraQ8s5g5VT4E+qQVr1z1vV1qtjs=";
+  };
+
   stylix.targets.neovim.enable = false;
   stylix.targets.neovide.enable = false;
 }
