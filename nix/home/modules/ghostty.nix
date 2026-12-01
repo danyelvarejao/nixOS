@@ -30,7 +30,7 @@
         "super+control+shift+alt+arrow_right=resize_split:right,100"
       ];
 
-      mouse-scroll-multiplier = 0.95;
+      mouse-scroll-multiplier = "precision:1,discrete:3";
       async-backend = "epoll";
     };
   };

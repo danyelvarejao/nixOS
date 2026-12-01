@@ -7,12 +7,12 @@
     polarity = "dark";
     base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
 
-    image = ../../home/wallpaper/derrick-cooper-1.jpg;
+    image = ../../home/wallpaper/planet-clouds.jpg;
 
     fonts = rec {
       sansSerif = {
-        package = pkgs.dejavu_fonts;
-        name = "DejaVu Sans";
+        package = pkgs.inter;
+        name = "Inter Variable";
       };
 
       serif = sansSerif;
