@@ -14,11 +14,11 @@
       position = "Bottom";
       appearance = {
         scale_factor = 1.1;
-        opacity = lib.mkForce 0.1;
-        menu = {
-          opacity = lib.mkForce 0.4;
-          backdrop = 0.2;
+        opacity = lib.mkForce {
+          default = 0.1;
+          menu = 0.9;
         };
+        menu.backdrop = 0.2;
       };
       notifications = {
         format = "%d/%m %H:%M";
