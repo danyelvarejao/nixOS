@@ -1,6 +1,13 @@
-{ ... }:
+{ config, ... }:
+let
+  shaders = "${config.xdg.configHome}/ghostty/shaders";
+in
 {
   home.sessionVariables.TERMINAL = "ghostty";
+
+  # Linked out of the store so shader tweaks only need a config reload.
+  xdg.configFile."ghostty/shaders".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.custom.dotfiles}/nix/home/modules/ghostty/shaders";
 
   programs.ghostty = {
     enable = true;
@@ -16,6 +23,12 @@
       cursor-style = "block";
       cursor-style-blink = false;
       shell-integration-features = "no-cursor,ssh-env";
+
+      # Neovide-like faded trail, plus a ripple when the cursor shape changes.
+      custom-shader = [
+        "${shaders}/cursor_warp.glsl"
+        "${shaders}/ripple_cursor.glsl"
+      ];
 
       keybind = [
         "shift+insert=paste_from_clipboard"

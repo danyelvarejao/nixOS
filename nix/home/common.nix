@@ -15,7 +15,7 @@
   imports = [
     ./modules/ashell.nix
     ./modules/cli.nix
-    ./modules/ghostty.nix
+    ./modules/ghostty
     ./modules/git.nix
     ./modules/gtk.nix
     ./modules/hyprland
