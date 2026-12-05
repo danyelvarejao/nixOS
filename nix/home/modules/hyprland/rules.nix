@@ -44,6 +44,10 @@ in
       dialog "bitwarden" { class = "^([bB]itwarden)$"; }
       // {
         no_screen_share = true;
+        size = [
+          1200
+          800
+        ];
       }
     )
     {
