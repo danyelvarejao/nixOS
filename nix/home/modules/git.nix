@@ -17,6 +17,7 @@
         editor = "nvim";
         whitespace = "fix,-indent-with-non-tab,trailing-space,cr-at-eol";
       };
+      init.defaultBranch = "main";
       merge.conflictStyle = "zdiff3";
       diff.tool = "meld";
       push.default = "upstream";
