@@ -27,6 +27,7 @@
     ./modules/rofi.nix
     ./modules/ssh.nix
     ./modules/stream.nix
+    ./modules/trippy.nix
     ./modules/tui-apps.nix
     ./modules/wayland.nix
     ./modules/xdg.nix

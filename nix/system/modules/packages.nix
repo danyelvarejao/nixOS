@@ -2,6 +2,10 @@
 {
   programs.localsend.enable = true;
 
+  # Network diagnostics (traceroute + ping TUI). Installs `trip` with
+  # cap_net_raw, so it runs without sudo.
+  programs.trippy.enable = true;
+
   # Preview files in Nautilus with the space bar.
   services.gnome.sushi.enable = true;
 
