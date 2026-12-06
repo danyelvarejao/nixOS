@@ -40,6 +40,7 @@
       homeDirectory = "/home/${username}";
       packages = with pkgs; [
         clipboard
+        nightlight
         omasnap
         screenrecord
       ];

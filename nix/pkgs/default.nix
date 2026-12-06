@@ -25,4 +25,14 @@
     ];
     text = builtins.readFile ../../scripts/clipboard;
   };
+
+  # hyprctl comes from PATH, and talks to the hyprsunset service from Home Manager.
+  nightlight = pkgs.writeShellApplication {
+    name = "nightlight";
+    runtimeInputs = with pkgs; [
+      coreutils
+      gnugrep
+    ];
+    text = builtins.readFile ../../scripts/nightlight;
+  };
 }

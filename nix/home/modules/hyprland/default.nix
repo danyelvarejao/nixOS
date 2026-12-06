@@ -8,6 +8,18 @@
 
   services.hyprpolkitagent.enable = true;
 
+  # Night light, toggled by the `nightlight` script. It starts neutral: without
+  # a profile hyprsunset applies its 6000K default, which already tints the screen.
+  services.hyprsunset = {
+    enable = true;
+    settings.profile = [
+      {
+        time = "0:00";
+        identity = true;
+      }
+    ];
+  };
+
   wayland.windowManager.hyprland = {
     enable = true;
     systemd.enable = false; # https://wiki.nixos.org/wiki/Hyprland

@@ -1,0 +1,66 @@
+# Toggles the night light through hyprsunset.
+#   --status  exits 0 while it is on
+#   --listen  prints the state as JSON lines, for the ashell module
+on_temp=4000
+off_temp=6500
+# hyprsunset reports 6000K until a temperature is set, so anything below is "on".
+identity_temp=6000
+pid_file="${XDG_RUNTIME_DIR:-/tmp}/nightlight-listen.pid"
+
+current_temp() {
+  hyprctl hyprsunset temperature 2>/dev/null | grep -oE '[0-9]+' | head -n1
+}
+
+is_on() {
+  local temp
+  temp="$(current_temp || true)"
+  [[ -n $temp ]] && ((temp < identity_temp))
+}
+
+listen() {
+  local sleep_pid
+  echo "$$" >"$pid_file"
+  trap 'rm -f "$pid_file"' EXIT
+  trap : USR1 # A toggle interrupts the wait below, so the icon changes at once.
+  while true; do
+    # Printed on every pass: once ashell is gone the write fails and ends the loop.
+    if is_on; then
+      echo '{"alt":"on","text":""}'
+    else
+      echo '{"alt":"off","text":""}'
+    fi
+    # The poll catches hyprsunset starting after the bar and changes made elsewhere.
+    sleep 5 &
+    sleep_pid=$!
+    wait "$sleep_pid" || true
+    kill "$sleep_pid" 2>/dev/null || true
+  done
+}
+
+notify_listener() {
+  local pid
+  pid="$(cat "$pid_file" 2>/dev/null || true)"
+  # The PID file can outlive its listener, so check who owns the PID now.
+  if [[ -n $pid ]] && grep -qa nightlight "/proc/$pid/cmdline" 2>/dev/null; then
+    kill -USR1 "$pid" 2>/dev/null || true
+  fi
+}
+
+case "${1:-}" in
+  --status)
+    if is_on; then exit 0; else exit 1; fi
+    ;;
+  --listen)
+    listen
+    ;;
+esac
+
+if is_on; then
+  # Even 6500K tints the screen, so off also resets to the identity matrix;
+  # hyprsunset keeps reporting 6500K, which --status reads as off.
+  hyprctl hyprsunset temperature "$off_temp" >/dev/null
+  hyprctl hyprsunset identity >/dev/null
+else
+  hyprctl hyprsunset temperature "$on_temp" >/dev/null
+fi
+notify_listener

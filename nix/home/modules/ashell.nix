@@ -58,6 +58,16 @@
         weather_location.City = "Recife";
         wind_speed_unit = "Kmh";
       };
+      # Click toggles the night light; the icon follows the state `--listen` reports.
+      CustomModule = [
+        {
+          name = "NightLight";
+          icon = "󰖙";
+          icons."^on$" = "󰖔";
+          command = "nightlight";
+          listen_cmd = "nightlight --listen";
+        }
+      ];
       modules = {
         left = [
           "Workspaces"
@@ -72,6 +82,7 @@
             "Tempo"
             "Tray"
             "Privacy"
+            "NightLight"
             "Settings"
             "Notifications"
           ]
