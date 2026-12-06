@@ -35,6 +35,11 @@
   # Keep USB audio and input devices awake.
   boot.kernelParams = [ "usbcore.autosuspend=-1" ];
 
+  # Keep the onboard Intel I225-V out of ASPM L1; it can drop its PCIe link there.
+  services.udev.extraRules = ''
+    ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x15f3", ATTR{link/l1_aspm}="0"
+  '';
+
   networking.networkmanager.ensureProfiles.profiles.wired = {
     connection = {
       id = "wired";
