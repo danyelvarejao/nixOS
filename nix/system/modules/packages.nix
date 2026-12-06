@@ -21,6 +21,7 @@
     # Media
     gimp
     kdePackages.kdenlive
+    losslesscut-bin
     playerctl
     spotify
     vlc
