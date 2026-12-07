@@ -1,6 +1,9 @@
 { ... }:
 {
-  imports = [ ../common.nix ];
+  imports = [
+    ../common.nix
+    ../modules/fiber-notify.nix
+  ];
 
   wayland.windowManager.hyprland.settings = {
     monitor = [
