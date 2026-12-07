@@ -17,6 +17,12 @@ const float TRAIL_THICKNESS_X = 0.9;
 
 const float FADE_ENABLED = 1.0; // 1.0 to enable fade gradient along the trail, 0.0 to disable
 const float FADE_EXPONENT = 5.0; // exponent for fade gradient along the trail
+// The gradient runs from the previous cursor's center to the current one's, so
+// on a one-cell move (typing) everything outside the current cursor sits in its
+// faint half and the trail is invisible. Moves up to FADE_MIN_DISTANCE are drawn
+// solid, and the gradient eases in to full strength at FADE_MAX_DISTANCE.
+const float FADE_MIN_DISTANCE = 1.5; // units of cursor height (one cell is ~0.5 wide, 1.0 tall)
+const float FADE_MAX_DISTANCE = 6.0;
 
 // --- CONSTANTS for easing functions ---
 const float PI = 3.14159265359;
@@ -294,7 +300,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord){
             // float easedProgress = smoothstep(fadeStart, 1.0, fadeProgress);
             // easedProgress = pow(2.0, 10.0 * (fadeProgress - 1.0));
             float easedProgress = pow(fadeProgress, FADE_EXPONENT);
-            trail.a *= easedProgress;
+            float fadeStrength = smoothstep(FADE_MIN_DISTANCE, FADE_MAX_DISTANCE, lineLength / max(currentCursor.w, 1e-6));
+            trail.a *= mix(1.0, easedProgress, fadeStrength);
         }
 
         float finalAlpha = trail.a * shapeAlpha;
