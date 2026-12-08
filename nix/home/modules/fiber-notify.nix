@@ -1,7 +1,3 @@
-# Desktop notification and a log line for each fiber switch on the home router (MikroTik hEX).
-# The hEX sends its "FAILOVER: ..." log lines (netwatch, topic script) by syslog to UDP 5514 on
-# this PC. The firewall rule that lets them in is in nix/system/desktop.
-# Log: ~/.local/state/fiber-failover.log
 { pkgs, ... }:
 let
   port = 5514;
@@ -12,11 +8,7 @@ let
       *FAILOVER:*) ;;
       *) exit 0 ;;
     esac
-    # The hEX writes "fibra A caiu, trafego indo para a fibra B" or "fibra A voltou".
     msg=''${line#*FAILOVER: }
-    # Provider names stay out of Git, in ~/.config/fiber-notify.conf:
-    #   FIBER_A_NAME="Provider A"
-    #   FIBER_B_NAME="Provider B"
     FIBER_A_NAME=""
     FIBER_B_NAME=""
     conf=''${XDG_CONFIG_HOME:-$HOME/.config}/fiber-notify.conf
