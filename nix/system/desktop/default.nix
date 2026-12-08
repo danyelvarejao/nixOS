@@ -1,6 +1,5 @@
 # desktop is my main PC; hardware.nix is generated during installation
 {
-  config,
   inputs,
   lib,
   ...
@@ -51,11 +50,8 @@
       interface-name = "eno1";
       autoconnect = true;
     };
-    ipv4 = {
-      method = "manual";
-      address1 = "192.168.0.14/24,192.168.0.1";
-      dns = lib.concatMapStrings (server: "${server};") config.networking.nameservers;
-    };
+    ethernet.cloned-mac-address = "permanent";
+    ipv4.method = "auto";
     ipv6.method = "auto";
   };
 
