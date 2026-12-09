@@ -47,7 +47,6 @@
     netcat-openbsd
     rclone
     socat
-    trippy # network diagnostic
     unixtools.netstat
     wget
     whois

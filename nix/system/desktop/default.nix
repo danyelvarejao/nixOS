@@ -1,6 +1,5 @@
 # desktop is my main PC; hardware.nix is generated during installation
 {
-  config,
   inputs,
   lib,
   ...
@@ -40,8 +39,6 @@
     ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x15f3", ATTR{link/l1_aspm}="0"
   '';
 
-  # The hEX router sends its fiber-failover log lines here by syslog; nix/home/modules/fiber-notify.nix
-  # turns them into notifications.
   networking.firewall.extraInputRules = ''
     ip saddr 192.168.0.1 udp dport 5514 accept
   '';
@@ -53,11 +50,8 @@
       interface-name = "eno1";
       autoconnect = true;
     };
-    ipv4 = {
-      method = "manual";
-      address1 = "192.168.0.14/24,192.168.0.1";
-      dns = lib.concatMapStrings (server: "${server};") config.networking.nameservers;
-    };
+    ethernet.cloned-mac-address = "permanent";
+    ipv4.method = "auto";
     ipv6.method = "auto";
   };
 

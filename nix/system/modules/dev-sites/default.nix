@@ -75,6 +75,4 @@ in
   environment.etc."NetworkManager/dnsmasq.d/dev-sites.conf".text = ''
     address=/test/${address}
   '';
-  # dnsmasq (127.0.0.1) goes before networking.nameservers in resolv.conf.
-  networking.resolvconf.useLocalResolver = true;
 }

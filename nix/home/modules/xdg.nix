@@ -53,13 +53,13 @@
         "x-scheme-handler/about" = [ browser ];
         "x-scheme-handler/unknown" = [ browser ];
         "application/pdf" = [
-          "evince.desktop"
+          "org.gnome.Evince.desktop"
           browser
         ];
 
-        "image/png" = [ "gthumb.desktop" ];
-        "image/jpeg" = [ "gthumb.desktop" ];
-        "image/gif" = [ "gthumb.desktop" ];
+        "image/png" = [ "org.gnome.gThumb.desktop" ];
+        "image/jpeg" = [ "org.gnome.gThumb.desktop" ];
+        "image/gif" = [ "org.gnome.gThumb.desktop" ];
 
         "audio/mpeg" = [ "mpv.desktop" ];
         "audio/flac" = [ "mpv.desktop" ];
