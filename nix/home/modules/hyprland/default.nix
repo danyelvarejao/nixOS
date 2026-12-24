@@ -8,15 +8,14 @@
 
   services.hyprpolkitagent.enable = true;
 
-  # Night light, toggled by the `nightlight` script. It starts neutral: without
-  # a profile hyprsunset applies its 6000K default, which already tints the screen.
+  # Night light, toggled only by hand with the `nightlight` script. It starts on
+  # at the script's on temperature. No profiles on purpose: hyprsunset re-applies
+  # a profile every day at its time, which would undo a manual toggle.
   services.hyprsunset = {
     enable = true;
-    settings.profile = [
-      {
-        time = "0:00";
-        identity = true;
-      }
+    extraArgs = [
+      "--temperature"
+      "4000"
     ];
   };
 

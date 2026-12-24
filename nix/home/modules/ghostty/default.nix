@@ -20,6 +20,9 @@ in
       resize-overlay = "never";
       gtk-toolbar-style = "flat";
 
+      working-directory = "home";
+      window-inherit-working-directory = false;
+
       cursor-style = "block";
       cursor-style-blink = false;
       shell-integration-features = "no-cursor,ssh-env";
