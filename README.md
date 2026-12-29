@@ -6,7 +6,7 @@ it yours.
 
 ## What you get
 
-- Hyprland with UWSM, started from the first TTY, with ashell as the bar and rofi as the launcher
+- Hyprland with UWSM, started from SDDM, with ashell as the bar and rofi as the launcher
 - Catppuccin Mocha everywhere through [Stylix](https://github.com/nix-community/stylix)
 - Ghostty, zsh with starship, fzf, zoxide and eza
 - Neovim with LazyVim, plus Neovide

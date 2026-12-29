@@ -104,7 +104,7 @@ Remove the USB drive. In the firmware, put **Linux Boot Manager** first.
 
 ## First boot
 
-Log in on TTY1; Hyprland starts right after. Open a terminal and save the generated hardware:
+Log in on the SDDM screen; it starts Hyprland. Open a terminal and save the generated hardware:
 
 ```sh
 gh auth login
