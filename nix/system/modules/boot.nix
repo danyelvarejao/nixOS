@@ -15,5 +15,6 @@
       "vm.swappiness" = "30";
     };
     kernelParams = [ "nmi_watchdog=0" ];
+    tmp.cleanOnBoot = true;
   };
 }
