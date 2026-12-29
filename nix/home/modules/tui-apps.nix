@@ -4,7 +4,8 @@ let
   apps = {
     dua = {
       name = "Disk Usage";
-      command = "dua i";
+      # One entry per disk; -x keeps each scan inside its own filesystem.
+      command = "dua i -x / /data";
       icon = "drive-harddisk";
     };
   };

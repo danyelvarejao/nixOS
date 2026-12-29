@@ -48,6 +48,7 @@
         "Memory"
         "Temperature"
         { Disk = "/"; }
+        { Disk = "/data"; }
       ];
       tempo = {
         clock_format = "%A %d/%m/%Y %H:%M:%S";
