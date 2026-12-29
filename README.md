@@ -33,8 +33,6 @@ it yours.
    `desktop` host is my PC; use it as an example.
 5. Install with [doc/nixos-install.md](doc/nixos-install.md).
 
-To try it first, `nixos-test` is a host for a libvirt VM.
-
 ## License
 
 [MIT](LICENSE)

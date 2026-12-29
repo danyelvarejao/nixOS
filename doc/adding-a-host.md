@@ -9,7 +9,7 @@ The flake turns every `nix/system/<host>/` that contains a `hardware.nix` into
 `nixosConfigurations.<host>`. That file is generated on installation day, so a new host only
 appears once it exists.
 
-Use `desktop` (a real PC) and `nixos-test` (a VM) as examples.
+Use `desktop` as an example.
 
 ## 1. System
 
@@ -40,8 +40,8 @@ Create `nix/system/<host>/default.nix`:
 
 Refer to the disk by `/dev/disk/by-id/`, not `/dev/nvme0n1`: the ID names one physical drive, so
 disko can never erase a different one. A VM's virtio disk has no ID unless it has a serial number;
-use `/dev/vda` there, as `nixos-test` does. `disk.nix` erases the whole disk and creates an ESP, swap
-and an unencrypted ext4 root.
+use `/dev/vda` there. `disk.nix` erases the whole disk and creates an ESP, swap and an unencrypted
+ext4 root.
 
 Every host runs an SSH server that only accepts the keys in `vars.sshKeys`; passwords and root
 logins are refused.
