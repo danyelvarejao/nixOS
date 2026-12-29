@@ -25,6 +25,13 @@
 
   networking.hostName = "desktop";
 
+  # The 1 TB XPG drive: projects, VMs and other bulk data. Formatted by hand, not by disko.
+  fileSystems."/data" = {
+    device = "/dev/disk/by-label/data";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
   # CPU microcode and device firmware from linux-firmware.
   hardware.enableRedistributableFirmware = true;
 
